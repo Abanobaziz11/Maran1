@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>مفاجأة لماران ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{box-sizing:border-box;font-family:'Cairo',sans-serif}
+    body{
+      margin:0;
+      min-height:100vh;
+      background:linear-gradient(135deg,#ff4d6d,#ff758f,#ffb3c6);
+      overflow:hidden;
+    }
+
+    .loader{
+      position:fixed;
+      inset:0;
+      background:linear-gradient(135deg,#ff2f55,#ff758f,#ffb3c6);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      z-index:100;
+      color:white;
+      animation:fadeOut 1.5s ease forwards;
+      animation-delay:3.5s;
+    }
+    .loader h1{font-size:60px;margin:0;animation:pulse 1.5s infinite alternate}
+    .loader p{opacity:.9;margin-top:10px}
+
+    @keyframes pulse{from{transform:scale(1)}to{transform:scale(1.15)}}
+    @keyframes fadeOut{to{opacity:0;visibility:hidden}}
+
+    .overlay{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.65);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
+      color:white;
+      text-align:center;
+      z-index:50;
+      backdrop-filter: blur(5px);
+    }
+
+    .overlay h2{font-size:30px;margin-bottom:20px}
+
+    .start-btn{
+      background:linear-gradient(135deg,#ff2f55,#ff758f);
+      border:none;
+      padding:15px 45px;
+      border-radius:50px;
+      font-size:20px;
+      color:white;
+      cursor:pointer;
+      transition:0.3s;
+      box-shadow:0 0 25px rgba(0,0,0,.4);
+    }
+
+    .start-btn:hover{transform:scale(1.1)}
+
+    .gallery{
+      position:absolute;
+      inset:0;
+      display:flex;
+      flex-wrap:nowrap;
+      align-items:center;
+      gap:20px;
+      padding:20px;
+      overflow:hidden;
+      opacity:0;
+      transition:1.5s;
+      animation:slider 25s linear infinite;
+    }
+
+    .gallery.show{opacity:1}
+
+    .gallery img{
+      width:180px;
+      height:240px;
+      object-fit:cover;
+      border-radius:25px;
+      box-shadow:0 10px 25px rgba(0,0,0,.35);
+      transition:0.6s;
+    }
+
+    .gallery img:hover{transform:scale(1.1)}
+
+    @keyframes slider{
+      0%{transform:translateX(100%)}
+      100%{transform:translateX(-100%)}
+    }
+
+    .gallery.show{opacity:1}
+
+    .gallery img{
+      width:170px;
+      height:240px;
+      object-fit:cover;
+      border-radius:25px;
+      box-shadow:0 10px 25px rgba(0,0,0,.35);
+      transition:0.6s;
+      animation:float 6s ease-in-out infinite alternate;
+    }
+
+    .gallery img:hover{transform:scale(1.1) rotate(2deg)}
+
+    @keyframes float{from{transform:translateY(0)}to{transform:translateY(-15px)}}
+
+    .love-box{
+      position:fixed;
+      bottom:15px;
+      left:50%;
+      transform:translateX(-50%);
+      background:rgba(255,255,255,0.9);
+      padding:15px 30px;
+      border-radius:30px;
+      text-align:center;
+      color:#ff2f55;
+      font-size:18px;
+      font-weight:bold;
+      box-shadow:0 0 25px rgba(0,0,0,.25);
+      z-index:10;
+      animation:fadeIn 3s ease;
+      display:none;
+    }
+
+    @keyframes fadeIn{from{opacity:0;transform:translateX(-50%) translateY(20px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+
+    .heart{position:fixed;font-size:22px;animation:fall 6s linear infinite;opacity:0.9;z-index:5}
+    @keyframes fall{0%{transform:translateY(-10vh);opacity:1}100%{transform:translateY(110vh);opacity:0}}
+  </style>
+</head>
+<body>
+
+<div class="loader" id="loader">
+  <h1>Maran</h1>
+  <p>أجمل صدفة في حياتي ❤️</p>
+</div>
+
+<div class="overlay" id="overlay">
+  <h2>مستعدة تشوفي المفاجأة؟ 💖</h2>
+  <button class="start-btn" onclick="startSurprise()">شغّلي 🎵</button>
+</div>
+
+<audio id="music" src="song.mp3" preload="auto"></audio>
+
+<div class="gallery" id="gallery">
+  <img src="img1.jpg">
+  <img src="img2.jpg">
+  <img src="img3.jpg">
+  <img src="img4.jpg">
+  <img src="img5.jpg">
+  <img src="img6.jpg">
+</div>
+
+<div class="love-box" id="love">
+ماران ❤️<br>
+من أول يوم عرفتك فيه وأنا بقيت أحس إن الدنيا ضحكتلي،<br>
+وجودك في حياتي طمأنينة وأمان،<br>
+ضحكتك بتنسيني أي تعب، وصوتك بيرتاحله قلبي،<br>
+بحبك حب ينن  عيوني ميتوصفش ولله ❤ ومهما أقول مش هيكفي 💖
+</div>
+
+<script>
+  setTimeout(()=>{document.getElementById('loader').style.display='none';},3500);
+
+  function startSurprise(){
+    document.getElementById('overlay').style.display='none';
+    const music=document.getElementById('music');
+    music.play();
+
+    setTimeout(()=>{
+      document.getElementById('gallery').classList.add('show');
+      document.getElementById('love').style.display='block';
+      createHearts();
+    },800);
+  }
+
+  function createHearts(){
+    setInterval(()=>{
+      const heart=document.createElement('div');
+      heart.className='heart';
+      heart.innerText='❤️';
+      heart.style.left=Math.random()*100+'vw';
+      heart.style.animationDuration=(Math.random()*3+3)+'s';
+      document.body.appendChild(heart);
+      setTimeout(()=>heart.remove(),6000);
+    },250);
+  }
+</script>
+
+</body>
+</html>
